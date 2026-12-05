@@ -25801,8 +25801,8 @@ local function directEntry(...)
                 end
                 if not value then
                     if type(isfile) == 'function' and type(delfile) == 'function'
-                        and isfile('autoexec/fake_enhancements.lua') then
-                        pcall(delfile, 'autoexec/fake_enhancements.lua')
+                        and isfile('autoexec/miksun_ja_leevin_hakit.lua') then
+                        pcall(delfile, 'autoexec/miksun_ja_leevin_hakit.lua')
                     end
                     return
                 end
@@ -25810,8 +25810,29 @@ local function directEntry(...)
                     pcall(makefolder, 'autoexec')
                 end
                 writefile(
-                    'autoexec/fake_enhancements.lua',
-                    'if type(isfile) == "function" and isfile("LOAD_SILENTLY") then SILENT = true end;\n\t\tlocal okFetch, source = pcall(game.HttpGet, game, "https://raw.githubusercontent.com/muksicode/crack-ez-ue/main/main.lua");\n\t\tif not okFetch then return end;\n\t\tlocal chunk = (loadstring or load)(source);\n\t\tif chunk then chunk() end;\n\t\t'
+                    'autoexec/miksun_ja_leevin_hakit.lua',
+                    'task.spawn(function()
+	local url = "https://raw.githubusercontent.com/muksicode/crack-ez-ue/main/main.lua"
+	if type(isfile) == "function" and isfile("LOAD_SILENTLY") then SILENT = true end
+	local src
+	local ok, res = pcall(function()
+		if game and game.HttpGet then return game:HttpGet(url) end
+	end)
+	if ok and type(res) == "string" and #res > 100 then src = res end
+	if not src then
+		ok, res = pcall(function()
+			local http = game:GetService("HttpService")
+			return game:HttpGet(url)
+		end)
+		if ok and type(res) == "string" and #res > 100 then src = res end
+	end
+	if not src then return end
+	local fn = loadstring or load
+	if not fn then return end
+	local chunk, err = fn(src)
+	if chunk then pcall(chunk) end
+end)
+'
                 )
             end)
         end
@@ -29633,12 +29654,12 @@ local function directEntry(...)
         getfenv().Options = sharedSlot1_23.current
         getfenv().Toggles = sharedSlot1_25.current
         getfenv().Library = sharedSlot1_27.current
-        if not (not sharedSlot1_10.current) then
+        do
           sharedSlot1_23.current = true
-          if not (not sharedSlot1_23.current) then
+          if true then
             sharedSlot1_23.current = getfenv().pcall
-            sharedSlot1_24.current = getfenv().queue_on_teleport
-            sharedSlot1_25.current = "local canCheck = type(isfile) == \"function\";\n\t\t\n\t\tif canCheck and isfile(\"LOAD_SILENTLY\") then SILENT = true end;\n\t\tlocal okFetch, source = pcall(game.HttpGet, game, \"https://raw.githubusercontent.com/muksicode/crack-ez-ue/main/main.lua\");\n\t\tif not okFetch then return end;\n\t\tlocal chunk = (loadstring or load)(source);\n\t\tif chunk then chunk() end;\n\t\t"
+            sharedSlot1_24.current = getfenv().queue_on_teleport or getfenv().queueonteleport or (syn and syn.queue_on_teleport)
+            sharedSlot1_25.current = "task.spawn(function()\n\tlocal url = \"https://raw.githubusercontent.com/muksicode/crack-ez-ue/main/main.lua\"\n\tif type(isfile) == \"function\" and isfile(\"LOAD_SILENTLY\") then SILENT = true end\n\tlocal src\n\tlocal ok, res = pcall(function()\n\t\tif game and game.HttpGet then return game:HttpGet(url) end\n\tend)\n\tif ok and type(res) == \"string\" and #res > 100 then src = res end\n\tif not src then\n\t\tok, res = pcall(function()\n\t\t\tlocal http = game:GetService(\"HttpService\")\n\t\t\treturn game:HttpGet(url)\n\t\tend)\n\t\tif ok and type(res) == \"string\" and #res > 100 then src = res end\n\tend\n\tif not src then return end\n\tlocal fn = loadstring or load\n\tif not fn then return end\n\tlocal chunk, err = fn(src)\n\tif chunk then pcall(chunk) end\nend)\n"
             sharedSlot1_23.current(sharedSlot1_24.current, sharedSlot1_25.current)
           end
         end
@@ -31143,12 +31164,12 @@ local function directEntry(...)
           getfenv().Options = sharedSlot1_23.current
           getfenv().Toggles = sharedSlot1_25.current
           getfenv().Library = sharedSlot1_27.current
-          if not (not sharedSlot1_10.current) then
+          do
             sharedSlot1_23.current = true
-            if not (not sharedSlot1_23.current) then
+            if true then
               sharedSlot1_23.current = getfenv().pcall
-              sharedSlot1_24.current = getfenv().queue_on_teleport
-              sharedSlot1_25.current = "local canCheck = type(isfile) == \"function\";\n\t\t\n\t\tif canCheck and isfile(\"LOAD_SILENTLY\") then SILENT = true end;\n\t\tlocal okFetch, source = pcall(game.HttpGet, game, \"https://raw.githubusercontent.com/muksicode/crack-ez-ue/main/main.lua\");\n\t\tif not okFetch then return end;\n\t\tlocal chunk = (loadstring or load)(source);\n\t\tif chunk then chunk() end;\n\t\t"
+              sharedSlot1_24.current = getfenv().queue_on_teleport or getfenv().queueonteleport or (syn and syn.queue_on_teleport)
+              sharedSlot1_25.current = "task.spawn(function()\n\tlocal url = \"https://raw.githubusercontent.com/muksicode/crack-ez-ue/main/main.lua\"\n\tif type(isfile) == \"function\" and isfile(\"LOAD_SILENTLY\") then SILENT = true end\n\tlocal src\n\tlocal ok, res = pcall(function()\n\t\tif game and game.HttpGet then return game:HttpGet(url) end\n\tend)\n\tif ok and type(res) == \"string\" and #res > 100 then src = res end\n\tif not src then\n\t\tok, res = pcall(function()\n\t\t\tlocal http = game:GetService(\"HttpService\")\n\t\t\treturn game:HttpGet(url)\n\t\tend)\n\t\tif ok and type(res) == \"string\" and #res > 100 then src = res end\n\tend\n\tif not src then return end\n\tlocal fn = loadstring or load\n\tif not fn then return end\n\tlocal chunk, err = fn(src)\n\tif chunk then pcall(chunk) end\nend)\n"
               sharedSlot1_23.current(sharedSlot1_24.current, sharedSlot1_25.current)
             end
           end
